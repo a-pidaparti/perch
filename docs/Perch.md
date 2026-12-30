@@ -1,0 +1,29 @@
+> Historical v0.1 plan. Perch 0.2 supersedes the layout, indicators, hover delay, network and dependency choices below. See ../README.md and Dynamic-Island.md for current behavior.
+
+# Perch · Development plan
+
+Personal macOS 26 utility for Apple Silicon Macs. Start with the feel of [Notchy](https://notchy.dev/) and build an independent, editable app. The [developer](https://notchy.dev/about/) identifies Notchy as closed source. Its [release history](https://notchy.dev/changelog/) informs hover timing, customization and full-screen testing. The first release focuses on launching and clipboard reuse.
+
+## The first usable build
+
+1. **Prove the window behavior on the Mac.** Build a Swift package with the installed Command Line Tools. A local script builds and signs Perch.app with a stable bundle identifier. Use AppKit for the panel, event handling and screen detection, SwiftUI for content. Anchor to the built-in screen’s actual safe area. Keep the camera area clear. Show battery percentage and local time on opposite sides. Use a black attached panel, rounded bottom corners and a subtle spring respecting Reduce Motion. Test across Spaces and full-screen apps before building the launcher. Check menu bar collisions and focus restoration. If macOS restricts overlay behavior, document the failing case before choosing a fallback.
+2. **Implement interaction.** Hover for 250 ms to show pins and generic clipboard types without taking focus. Hide text, URLs, names of copied files and thumbnails. Leaving closes the preview. Click to focus search and reveal content. Clicking a visible pin runs it directly. Keep the focused panel open until an action, Escape or outside click. No global hotkey, Dock icon or menu bar icon. Right-click the notch for Settings, Pause or Resume History, Clear History and Quit. Offer launch at login, off initially.
+3. **Build the launcher.** Start empty with Add. Provide app and Apple Shortcut pickers, drag reordering and removal. Show six pins before horizontal scrolling. Launch apps through NSWorkspace. List and run Shortcuts via the system shortcuts executable using argument arrays, without supplying input. Allow confirmation per pin. Show failures and let users replace missing targets. Shortcuts can perform their own network or file actions.
+4. **Add history.** Explain capture and offer Enable History on first launch. Declining leaves the launcher working. Respect [macOS pasteboard permissions](https://developer.apple.com/documentation/appkit/nspasteboard/accessbehavior-swift.enum/ask). Stop polling for content if denied. Skip known confidential, transient and excluded sources. Frontmost-app checks are best effort and cannot guarantee secret detection. Never log clipboard content. Keep text, links, images and file references in memory. Store references without copying file contents. Show a missing-file state. Limit retained payloads to 50 items and 100 MB, skipping entries over 20 MB and evicting oldest first. Bound thumbnails separately. These are payload limits, not total process memory limits.
+5. **Join the workflow.** Show five recent rows before scrolling. Search only pinned names and history, matching text, links, filenames and type labels. No OCR. Support arrow keys and Return. Selecting a history item writes it to the system clipboard, suppresses duplicate capture, dismisses the panel and restores focus for manual ⌘V. No automatic paste. Clear app history on lock or quit, leave the system clipboard alone, and ignore stale clipboard contents on resume. Continue enabled capture while unlocked on external displays even when the built-in screen and controls are unavailable. Never show Perch on an external screen.
+6. **Make it editable.** Use one versioned JSON configuration in ~/Library/Application Support/Perch/settings.json for pins, indicators, hover delay and clipboard privacy. Use atomic writes, validate external edits, keep last valid settings on errors and show a readable warning. Keep launch at login synchronized with macOS. Keep history out of configuration. Separate screen presentation, launcher, history and settings behind Swift interfaces for future widgets. No third-party dependencies, telemetry, account, licensing checks or app network services in v1.
+
+## Release gates
+
+- Run Swift tests for search scope, ordering, data limits, filtering, duplicate suppression, configuration migration and invalid input. Use synthetic clipboard fixtures.
+- Verify on the Mac that hover leaves typing uninterrupted, private previews stay masked, clicking permits search, and manual paste returns the selected content to the previous app. Test a harmless Shortcut with and without confirmation.
+- Check permission denial, pause, clearing, lock and unlock, quit and relaunch, display disconnection, clamshell mode when available, full-screen Spaces and launch at login. Report untested hardware cases explicitly.
+- Measure idle CPU and memory, test oversized images, and confirm no unbounded growth or continuous idle animation. Verify a clean rebuild. Deliver source, app, build instructions and project guidance for future Codex changes.
+
+## After the first build
+
+Add music controls and a drag-and-drop file shelf next. Then add appearance, layout and behavior editors, followed by custom widgets and explicitly authorized scripts. Decide player support, file retention and script permissions before their respective milestones. A full Notchy feature list is not a release requirement.
+
+## Reuse decision
+
+[TheBoringNotch](https://github.com/TheBoredTeam/boring.notch) is a GPL-3.0 reference for a broader notch utility. [Maccy](https://github.com/p0deje/Maccy) is an MIT-licensed clipboard manager. Perch’s small in-memory history and custom focus behavior make a native core a good first fit. No upstream code is included. Review licensing and preserve required notices before future reuse.

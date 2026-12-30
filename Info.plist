@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plist version="1.0"><dict>
+<key>CFBundleName</key><string>Perch</string>
+<key>CFBundleExecutable</key><string>Perch</string>
+<key>CFBundleIdentifier</key><string>local.ashvin.Perch</string>
+<key>CFBundlePackageType</key><string>APPL</string>
+<key>CFBundleVersion</key><string>1</string>
+<key>CFBundleShortVersionString</key><string>0.6.5</string>
+<key>LSMinimumSystemVersion</key><string>26.0</string>
+<key>LSUIElement</key><true/>
+<key>NSLocationUsageDescription</key><string>Perch sends rounded coordinates to Open-Meteo for your local forecast.</string>
+<key>NSLocationWhenInUseUsageDescription</key><string>Show local weather using rounded coordinates with Open-Meteo.</string>
+<key>NSFocusStatusUsageDescription</key><string>Show a moon when notifications are silenced.</string>
+</dict></plist>
