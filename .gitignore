@@ -1,0 +1,13 @@
+.build/
+.swiftpm/
+.DS_Store
+*.app/
+*.dSYM/
+xcuserdata/
+DerivedData/
+.env
+.env.*
+settings.json
+shelf.json
+*.log
+*.ips
